@@ -522,7 +522,7 @@ def run_transformer_forward(src_ids, tgt_ids, model_params, num_heads, pad_id):
     # tgt mask (causal need)
     tgt_padding_mask = build_padding_mask(tgt_ids, pad_id)
     tgt_causal_mask = build_causal_mask(tgt_ids.shape[1])
-    tgt_mask = combine_padding_and_causal_masks(tgt_causal_mask, tgt_padding_mask)
+    tgt_mask = combine_padding_and_causal_masks(tgt_padding_mask, tgt_causal_mask)
 
     # encoder
     encoder_out = stack_encoder_layers(
