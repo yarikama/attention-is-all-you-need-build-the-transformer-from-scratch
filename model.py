@@ -568,8 +568,44 @@ def init_encoder_layer_parameters(d_model, num_heads, d_ff):
         "ffn_beta": torch.zeros(d_model, dtype=torch.float32, requires_grad=True),
     }
 
-# Step 53 - init_decoder_layer_parameters (not yet solved)
-# TODO: implement
+# Step 53 - init_decoder_layer_parameters
+import torch
+
+def init_decoder_layer_parameters(d_model, num_heads, d_ff):
+    # TODO: return a dict of requires_grad tensors for one decoder layer
+    def xavier_uniform(fan_in, fan_out):
+        limit = math.sqrt(6.0/(fan_in + fan_out))
+        return (
+            torch.empty(fan_in, fan_out, dtype=torch.float32)
+            .uniform_(-limit, limit)
+            .requires_grad_(True)
+        )
+
+
+    return {
+        # Masked Self-Attention
+        "w_q_self": xavier_uniform(d_model, d_model),
+        "w_k_self": xavier_uniform(d_model, d_model),
+        "w_v_self": xavier_uniform(d_model, d_model),
+        "w_o_self": xavier_uniform(d_model, d_model),
+        # Cross-Attention
+        "w_q_cross": xavier_uniform(d_model, d_model),
+        "w_k_cross": xavier_uniform(d_model, d_model),
+        "w_v_cross": xavier_uniform(d_model, d_model),
+        "w_o_cross": xavier_uniform(d_model, d_model),
+        # FFN
+        "w1":  xavier_uniform(d_model, d_ff),
+        "w2":  xavier_uniform(d_ff, d_model),
+        "b1":  torch.zeros(d_ff, dtype=torch.float32, requires_grad=True),
+        "b2":  torch.zeros(d_model, dtype=torch.float32, requires_grad=True),
+        # Layer Norm
+        "self_gamma": torch.ones(d_model, dtype=torch.float32, requires_grad=True),
+        "self_beta": torch.zeros(d_model, dtype=torch.float32, requires_grad=True),
+        "cross_gamma": torch.ones(d_model, dtype=torch.float32, requires_grad=True),
+        "cross_beta": torch.zeros(d_model, dtype=torch.float32, requires_grad=True),
+        "ffn_gamma": torch.ones(d_model, dtype=torch.float32, requires_grad=True),
+        "ffn_beta": torch.zeros(d_model, dtype=torch.float32, requires_grad=True),
+    }
 
 # Step 54 - init_embedding_and_projection_parameters (not yet solved)
 # TODO: implement
