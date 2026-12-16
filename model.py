@@ -540,8 +540,33 @@ def run_transformer_forward(src_ids, tgt_ids, model_params, num_heads, pad_id):
 
     return apply_log_softmax_over_vocab(logits)
 
-# Step 52 - init_encoder_layer_parameters (not yet solved)
-# TODO: implement
+# Step 52 - init_encoder_layer_parameters
+import torch
+import math
+
+def init_encoder_layer_parameters(d_model, num_heads, d_ff):
+    """Return a dict of leaf tensors with requires_grad=True for one encoder layer."""
+    
+    def xavier_uniform(fan_in, fan_out):
+        limit = math.sqrt(6.0 / (fan_in + fan_out))
+        return (
+            torch.empty(fan_in, fan_out, dtype=torch.float32).uniform_(-limit, limit).requires_grad_(True)
+        )
+
+    return {
+        "w_q": xavier_uniform(d_model, d_model),
+        "w_k": xavier_uniform(d_model, d_model),
+        "w_v": xavier_uniform(d_model, d_model),
+        "w_o": xavier_uniform(d_model, d_model),
+        "w1": xavier_uniform(d_model, d_ff),
+        "b1": torch.zeros(d_ff, dtype=torch.float32, requires_grad=True),
+        "w2": xavier_uniform(d_ff, d_model),
+        "b2": torch.zeros(d_model, dtype=torch.float32, requires_grad=True),
+        "attn_gamma": torch.ones(d_model, dtype=torch.float32, requires_grad=True),
+        "attn_beta": torch.zeros(d_model, dtype=torch.float32, requires_grad=True),
+        "ffn_gamma": torch.ones(d_model, dtype=torch.float32, requires_grad=True),
+        "ffn_beta": torch.zeros(d_model, dtype=torch.float32, requires_grad=True),
+    }
 
 # Step 53 - init_decoder_layer_parameters (not yet solved)
 # TODO: implement
